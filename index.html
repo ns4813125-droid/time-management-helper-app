@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Study Focus Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#203a43">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h2>📚 Study Focus Tracker</h2>
+
+    <input id="subject" type="text" placeholder="Enter subject/topic" />
+    <input id="targetInput" type="number" placeholder="Target time (minutes)" />
+
+    <div class="timer-box">
+      <div id="timer">00:00:00</div>
+      <div class="btns">
+        <button id="startBtn">Start</button>
+        <button id="stopBtn">Stop</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <div id="totalTime">Total Today: 00:00:00</div>
+
+    <button id="historyBtn">📜 Open History</button>
+
+    <div id="historyPanel" class="history-panel hidden">
+      <h3>🕒 Recent History</h3>
+      <ul id="recentHistory"></ul>
+
+      <h3>📦 Old History</h3>
+      <ul id="oldHistory"></ul>
+
+      <button id="clearHistoryBtn" class="danger">🗑 Delete All History</button>
+    </div>
+
+    <div id="congrats" class="congrats hidden">
+      🎉 Congrats! Target Completed 🎯
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js");
+      });
+    }
+  </script>
+</body>
+</html>
